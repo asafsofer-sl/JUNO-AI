@@ -29,6 +29,17 @@
   .btn:hover{background:var(--coral-dark);transform:translateY(-2px)}
   .btn.small{padding:8px 18px;font-size:15px}
 
+  .nav{display:flex;align-items:center;gap:22px}
+  .nav a.link{color:#fff;text-decoration:none;font-weight:500;font-size:16px;padding:8px 0;border-bottom:2px solid transparent}
+  .nav a.link:hover{border-color:var(--sun)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  .btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.55);padding:10px 24px}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .btn.dark{background:var(--navy)}
+  .btn.dark:hover{background:var(--navy-2)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .more{text-align:center;margin-top:36px}
+
   /* hero */
   .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 70%,#2e2a74 100%);color:#fff;
         padding:56px 0 72px;position:relative;overflow:hidden}
@@ -106,7 +117,7 @@
 
   @media (max-width:860px){
     .hero .wrap{flex-direction:column;text-align:center;gap:28px}
-    .chips{justify-content:center}
+    .chips,.cta-row{justify-content:center}
     h1{font-size:34px}
     .why{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
@@ -125,7 +136,10 @@
 <div class="topbar">
   <div class="wrap">
     <div class="logo">JUNO <span>AI</span></div>
-    <a class="btn small" href="#signup">להרשמה</a>
+    <nav class="nav">
+      <a class="link" href="syllabus.html">הסילבוס</a>
+      <a class="btn small" href="#signup">להרשמה</a>
+    </nav>
   </div>
 </div>
 
@@ -139,7 +153,6 @@
     </div>
 
     <div class="hero-text">
-      <span class="badge"></span>
       <h1>בונים אפליקציה אמיתית<br>עם <span class="hl">בינה מלאכותית</span>.<br>מהרעיון ועד שהיא רצה!</h1>
       <p class="lead">תוכנית אישית שבה התלמיד בונה אפליקציה משלו, צעד אחרי צעד, עם הכלים שבהם משתמשים מפתחים בהייטק היום.</p>
 
@@ -157,7 +170,10 @@
         </div>
       </div>
 
-      <a class="btn" href="#signup">אני רוצה לשמוע עוד</a>
+      <div class="cta-row">
+        <a class="btn" href="#signup">אני רוצה לשמוע עוד</a>
+        <a class="btn ghost" href="syllabus.html">לסילבוס ולמחירים</a>
+      </div>
     </div>
   </div>
 </header>
@@ -230,6 +246,7 @@
         <h3>האפליקציה רצה. מציגים אותה!</h3>
         <p>בודקים יחד שהכל עובד, והתלמיד מציג את האפליקציה שבנה בעצמו מההתחלה ועד הסוף.</p></div></div>
     </div>
+    <div class="more"><a class="btn dark" href="syllabus.html">מה לומדים בכל שבוע? לסילבוס המלא</a></div>
   </div>
 </section>
 
