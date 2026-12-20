@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הסילבוס של JUNO AI: 16 שבועות, שיעור בשבוע</title>
+<meta name="description" content="מה לומדים בכל שבוע בקורס JUNO AI: 16 שיעורים של שעה בזום, מהרעיון ועד אפליקציה שרצה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14123a; --navy-2:#221f5c; --ink:#2a2840; --muted:#5e5b78;
+    --coral:#ff6b4a; --coral-dark:#e8502f; --teal:#14b8a6; --sun:#ffc947;
+    --bg:#fbf8f3; --card:#ffffff; --line:#ece6dc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* top bar */
+  .topbar{background:var(--navy);color:#fff}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:24px;letter-spacing:1px;direction:ltr}
+  .logo span{color:var(--sun)}
+  .btn{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;
+       border:none;border-radius:999px;padding:12px 26px;font-size:17px;font-family:inherit;cursor:pointer;
+       transition:transform .15s, background .15s}
+  .btn:hover{background:var(--coral-dark);transform:translateY(-2px)}
+  .btn.small{padding:8px 18px;font-size:15px}
+
+  .nav{display:flex;align-items:center;gap:22px}
+  .nav a.link{color:#fff;text-decoration:none;font-weight:500;font-size:16px;padding:8px 0;border-bottom:2px solid transparent}
+  .nav a.link:hover{border-color:var(--sun)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  .btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.55);padding:10px 24px}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .btn.dark{background:var(--navy)}
+  .btn.dark:hover{background:var(--navy-2)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .more{text-align:center;margin-top:36px}
+
+  .logo{text-decoration:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 70%,#2e2a74 100%);color:#fff;padding:56px 0 60px}
+  h1{font-size:44px;line-height:1.2;font-weight:800;margin-bottom:16px}
+  h1 .hl{color:var(--sun);white-space:nowrap}
+  .lead{font-size:20px;color:#e4e2ff;margin-bottom:30px;max-width:640px}
+  .facts{display:flex;flex-wrap:wrap;gap:18px 44px;margin-bottom:32px}
+  .facts dt{font-size:15px;color:#c9c6ee}
+  .facts dd{font-size:22px;font-weight:700}
+
+  /* weeks */
+  section{padding:68px 0}
+  .chapter{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+  .chapter+.chapter{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
+  .chap-head{position:sticky;top:28px}
+  .chap-weeks{color:var(--coral-dark);font-weight:700;font-size:16px}
+  .chap-head h2{font-size:28px;line-height:1.25;font-weight:800;color:var(--navy);margin:2px 0 8px}
+  .chap-head p{color:var(--muted);font-size:16px}
+  .weeks{list-style:none;display:grid;gap:14px}
+  .week{display:flex;gap:16px;background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line);align-items:flex-start}
+  .num{flex:0 0 46px;height:46px;border-radius:14px;background:var(--navy);color:var(--sun);position:relative;
+       display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+  .week h3{font-size:19px;color:var(--navy);margin-bottom:4px}
+  .week h3 .tool{direction:ltr;unicode-bidi:isolate;white-space:nowrap;color:var(--coral-dark)}
+  .week p{font-size:16px;color:var(--muted)}
+  .week .result{margin-top:8px;color:var(--ink)}
+  .week .result b{color:#0b7a6e;font-weight:700}
+  .week.final{background:linear-gradient(135deg,#fff4e6,#fff);border-color:#ffd9a8}
+  .week.final .num{background:var(--coral);color:#fff}
+
+  /* prices */
+  .prices{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff}
+  .sec-title{text-align:center;margin-bottom:12px;font-size:34px;font-weight:800}
+  .sec-sub{text-align:center;color:#d6d4f5;max-width:640px;margin:0 auto 40px;font-size:18px}
+  .plans{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;max-width:860px;margin:0 auto}
+  .plan{background:#fff;color:var(--ink);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+  .plan h3{font-size:21px;color:var(--navy)}
+  .price{font-size:46px;font-weight:800;color:var(--navy);line-height:1.25;margin:4px 0 6px}
+  .plan p{color:var(--muted);font-size:16px;margin-bottom:24px}
+  .plan .btn{margin-top:auto;text-align:center}
+  .ask{text-align:center;margin-top:30px;color:#d6d4f5}
+  .ask a{color:#fff;font-weight:700}
+
+  footer{background:var(--navy);color:#b9b6e0;text-align:center;padding:22px;font-size:14px}
+
+  @media (max-width:860px){
+    h1{font-size:34px}
+    .chapter{grid-template-columns:1fr;gap:20px}
+    .chap-head{position:static}
+    .plans{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    h1{font-size:29px}
+    .nav{gap:16px}
+    .week{padding:18px;gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">JUNO <span>AI</span></a>
+    <nav class="nav">
+      <a class="link" href="index.html">לדף הראשי</a>
+      <a class="btn small" href="index.html#signup">להרשמה</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>16 שבועות, <span class="hl">אפליקציה אחת</span></h1>
+    <p class="lead">זה הסילבוס המלא של הקורס. בכל שבוע לומדים דבר אחד חדש, ומוסיפים אותו לאפליקציה שהתלמיד בחר לבנות.</p>
+    <dl class="facts">
+      <div><dt>משך הקורס</dt><dd>16 שבועות</dd></div>
+      <div><dt>קצב</dt><dd>שיעור אחד בשבוע</dd></div>
+      <div><dt>אורך שיעור</dt><dd>שעה, בזום</dd></div>
+      <div><dt>מחיר הקורס</dt><dd><bdi dir="rtl">3,200 ₪</bdi></dd></div>
+    </dl>
+    <div class="cta-row">
+      <a class="btn" href="#prices">שיעור ניסיון ב-<bdi dir="rtl">200 ₪</bdi></a>
+      <a class="btn ghost" href="index.html">חזרה לדף הראשי</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="chapter">
+      <div class="chap-head">
+        <div class="chap-weeks">שבועות <bdi dir="ltr">1–3</bdi></div>
+        <h2>מתחילים</h2>
+        <p>בוחרים מה בונים ומכינים את סביבת העבודה.</p>
+      </div>
+      <ol class="weeks" start="1">
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>1</div>
+          <div>
+            <h3>מכירים ובוחרים רעיון</h3>
+            <p>מדברים על מה שמעניין את התלמיד, מעלים רעיונות ובוחרים אפליקציה אחת. מציירים על דף איך היא תיראה ומה היא תדע לעשות.</p>
+            <p class="result"><b>בסוף השיעור:</b> רעיון שנבחר וציור ראשון של האפליקציה</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>2</div>
+          <div>
+            <h3>מקימים סביבת עבודה: <span class="tool">VS Code</span></h3>
+            <p>מתקינים את VS Code ואת Python, מכירים את המסך ומריצים תוכנית ראשונה.</p>
+            <p class="result"><b>בסוף השיעור:</b> תוכנית ראשונה שרצה במחשב של התלמיד</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>3</div>
+          <div>
+            <h3>שומרים את הקוד ב-<span class="tool">GitHub</span></h3>
+            <p>GitHub הוא כמו מחברת בענן. פותחים בו פרויקט, ולומדים לשמור גרסאות ולחזור אחורה כשמשהו משתבש.</p>
+            <p class="result"><b>בסוף השיעור:</b> הפרויקט שמור ב-GitHub</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="chapter">
+      <div class="chap-head">
+        <div class="chap-weeks">שבועות <bdi dir="ltr">4–6</bdi></div>
+        <h2>עובדים עם Claude</h2>
+        <p>לומדים להיעזר בבינה מלאכותית ולהישאר מי שמחליט.</p>
+      </div>
+      <ol class="weeks" start="4">
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>4</div>
+          <div>
+            <h3>מכירים את <span class="tool">Claude</span></h3>
+            <p>איך מבקשים בצורה ברורה, איך שואלים שאלות המשך, ואיך בודקים אם התשובה בכלל נכונה.</p>
+            <p class="result"><b>בסוף השיעור:</b> תוכנית עבודה לאפליקציה, שנכתבה יחד עם Claude</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>5</div>
+          <div>
+            <h3>מלמדים את Claude משימה: <span class="tool">Skills</span></h3>
+            <p>Skill הוא מדריך קצר שמסביר ל-Claude איך לבצע משימה מסוימת. כותבים אחד שמתאים לאפליקציה שלנו.</p>
+            <p class="result"><b>בסוף השיעור:</b> Skill ראשון שהתלמיד כתב</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>6</div>
+          <div>
+            <h3>מחברים את Claude לכלים: <span class="tool">MCP</span></h3>
+            <p>MCP הוא ה"מתאם" שמאפשר ל-Claude לעבוד עם כלים אחרים. מחברים כלי אחד ורואים מה השתנה.</p>
+            <p class="result"><b>בסוף השיעור:</b> Claude מחובר לכלי נוסף</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="chapter">
+      <div class="chap-head">
+        <div class="chap-weeks">שבועות <bdi dir="ltr">7–12</bdi></div>
+        <h2>בונים את האפליקציה</h2>
+        <p>כותבים, מריצים, מתקנים ומוסיפים. זה החלק הארוך ביותר בקורס.</p>
+      </div>
+      <ol class="weeks" start="7">
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>7</div>
+          <div>
+            <h3>צעדים ראשונים ב-<span class="tool">Python</span></h3>
+            <p>משתנים, תנאים ולולאות, דרך דוגמאות מתוך האפליקציה של התלמיד.</p>
+            <p class="result"><b>בסוף השיעור:</b> קטע הקוד הראשון של האפליקציה</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>8</div>
+          <div>
+            <h3>בונים גרסה ראשונה</h3>
+            <p>כותבים פונקציות ומחברים אותן. Claude עוזר, והתלמיד מסביר במילים שלו מה כל חלק עושה.</p>
+            <p class="result"><b>בסוף השיעור:</b> גרסה פשוטה שעושה את הדבר המרכזי</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>9</div>
+          <div>
+            <h3>האפליקציה לומדת לענות: <span class="tool">API</span></h3>
+            <p>API הוא כמו מלצר: מקבל בקשה ומחזיר תשובה. הופכים את הקוד לשרת קטן שאפשר לפנות אליו.</p>
+            <p class="result"><b>בסוף השיעור:</b> שרת שרץ במחשב ועונה לבקשות</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>10</div>
+          <div>
+            <h3>האפליקציה זוכרת</h3>
+            <p>לומדים לשמור מידע, כמו תוצאות, רשימות או הגדרות, כדי שלא ייעלם כשסוגרים את האפליקציה.</p>
+            <p class="result"><b>בסוף השיעור:</b> מידע שנשמר בין הפעלה להפעלה</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>11</div>
+          <div>
+            <h3>בונים מסך</h3>
+            <p>מחברים לאפליקציה מסך עם כפתורים וצבעים, לפי הציור מהשבוע הראשון.</p>
+            <p class="result"><b>בסוף השיעור:</b> אפליקציה שאפשר ללחוץ עליה ולהשתמש בה</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>12</div>
+          <div>
+            <h3>בודקים עם <span class="tool">Postman</span></h3>
+            <p>שולחים לאפליקציה בקשות, גם כאלה שאמורות להיכשל, מוצאים באגים ומתקנים אותם.</p>
+            <p class="result"><b>בסוף השיעור:</b> אפליקציה בדוקה ורשימת באגים שתוקנו</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <div class="chapter">
+      <div class="chap-head">
+        <div class="chap-weeks">שבועות <bdi dir="ltr">13–16</bdi></div>
+        <h2>מריצים כמו בהייטק</h2>
+        <p>אורזים את האפליקציה, מריצים אותה ומציגים.</p>
+      </div>
+      <ol class="weeks" start="13">
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>13</div>
+          <div>
+            <h3>אורזים ב-<span class="tool">Docker</span></h3>
+            <p>מכניסים את האפליקציה ל"קופסה" עם כל מה שהיא צריכה, ומריצים אותה מתוך הקופסה.</p>
+            <p class="result"><b>בסוף השיעור:</b> האפליקציה רצה בתוך Docker</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>14</div>
+          <div>
+            <h3>מריצים ב-<span class="tool">Kubernetes</span></h3>
+            <p>מכירים את "מנהל המשמרת" ונותנים לו להריץ את האפליקציה שלנו.</p>
+            <p class="result"><b>בסוף השיעור:</b> האפליקציה רצה ב-Kubernetes</p>
+          </div>
+        </li>
+        <li class="week">
+          <div class="num"><span class="sr">שבוע </span>15</div>
+          <div>
+            <h3>מה קורה כשמשהו נופל?</h3>
+            <p>מפילים עותק של האפליקציה בכוונה ורואים איך Kubernetes מרים אותו מחדש. אחר כך משפרים את מה שנשאר לשפר.</p>
+            <p class="result"><b>בסוף השיעור:</b> גרסה סופית, מוכנה להצגה</p>
+          </div>
+        </li>
+        <li class="week final">
+          <div class="num"><span class="sr">שבוע </span>16</div>
+          <div>
+            <h3>מציגים את האפליקציה!</h3>
+            <p>התלמיד מציג את מה שבנה, מספר איך עשה את זה ומדגים את האפליקציה. אפשר להזמין את המשפחה לזום.</p>
+            <p class="result"><b>בסוף השיעור:</b> אפליקציה שלמה, שנבנתה מההתחלה ועד הסוף</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap">
+    <h2 class="sec-title">כמה זה עולה?</h2>
+    <p class="sec-sub">אפשר להירשם לקורס המלא, או להתחיל בשיעור אחד ולהחליט אחריו.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>הקורס המלא</h3>
+        <div class="price"><bdi dir="rtl">3,200 ₪</bdi></div>
+        <p>16 שיעורים של שעה בזום, שיעור בכל שבוע. המחיר הוא לכל הקורס.</p>
+        <a class="btn" data-plan="course" href="index.html#signup">להרשמה לקורס</a>
+      </div>
+      <div class="plan">
+        <h3>שיעור ניסיון</h3>
+        <div class="price"><bdi dir="rtl">200 ₪</bdi></div>
+        <p>שיעור אחד של שעה בזום, בלי להתחייב לקורס.</p>
+        <a class="btn dark" data-plan="trial" href="index.html#signup">לתיאום שיעור ניסיון</a>
+      </div>
+    </div>
+    <p class="ask">יש שאלות? <a href="index.html#signup">השאירו פרטים בדף הראשי</a> ואחזור אליכם.</p>
+  </div>
+</section>
+</main>
+
+<footer>© JUNO AI · אסף סופר · מלמדים את הדור הבא לבנות עם AI</footer>
+
+<script>
+  // קישורי תשלום של Green Invoice: מדביקים כאן כשהם מוכנים.
+  // כל עוד השדה ריק, הכפתור פותח WhatsApp עם הודעה מוכנה.
+  var PAY_LINKS = {
+    course: "",   // הקורס המלא, 3,200 ש"ח
+    trial:  ""    // שיעור ניסיון, 200 ש"ח
+  };
+
+  var WA_NUMBER = "972522716627"; // 052-2716627 in international format
+  var WA_TEXT = {
+    course: "היי אסף, אשמח להירשם לקורס המלא של JUNO AI (16 שיעורים, 3,200 ₪).",
+    trial:  "היי אסף, אשמח לתאם שיעור ניסיון ב-JUNO AI (200 ₪)."
+  };
+
+  document.querySelectorAll("[data-plan]").forEach(function(a){
+    var plan = a.getAttribute("data-plan");
+    a.href = PAY_LINKS[plan] ||
+             "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_TEXT[plan]);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+</script>
+</body>
+</html>
